@@ -1,0 +1,367 @@
+local loadedModule = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local loadedModule_2 = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
+local loadedModule_3 = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/InterfaceManager.lua"))()
+local Window = loadedModule:CreateWindow({ Title = "KGuestCheatsJ Hub  " .. identifyexecutor(), SubTitle = " Colony Survival", TabWidth = 150, Size = UDim2.fromOffset(435, 340), Acrylic = false, Theme = "amethyst", MinimizeKey = Enum.KeyCode.LeftControl })
+local W = { Main3 = Window:AddTab({ Title = "Gun Mods", Icon = "hammer" }), Main2 = Window:AddTab({ Title = "OP Features", Icon = "hammer" }), Main5 = Window:AddTab({ Title = "Humanity-Natural", Icon = "diamond" }), Main4 = Window:AddTab({ Title = "Spawn", Icon = "database" }), Player = Window:AddTab({ Title = "Player Settings", Icon = "disc" }), Settings = Window:AddTab({ Title = "GUI Settings", Icon = "settings" }) }
+W.Player:AddButton({ Title = "ESP", Description = "Players", Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Lucasfin000/SpaceHub/main/UESP"))()
+end })
+W.Main2:AddButton({ Title = "Mining Sound", Description = "FE Click", Callback = function()
+    game:GetService("Players").LocalPlayer:WaitForChild("PlaySoundServer"):FireServer("Mine")
+end })
+W.Main5:AddButton({ Title = "Create A Bush", Description = "INF Resource Bush Not Visible But Fruits And Hitting FE", Callback = function()
+    Workspace.Natural["Berry Bush"].Union.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+    task.wait(0.01)
+    Workspace.Natural["Berry Bush"].fruit.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+end })
+W.Main5:AddButton({ Title = "Create A Dead Tree", Description = "INF Resource Tree Not Visible But Woods And Hitting FE", Callback = function()
+    Workspace.Trees.DeadTree.breakParticles.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+    task.wait(0.01)
+    Workspace.Trees.DeadTree.trunk.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+end })
+W.Main5:AddButton({ Title = "Spawn A Car", Description = "Requires 1500 Money", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("PlaceBuilding"):FireServer("humvee", CFrame.new(position.X, position.Y + 2, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546))
+end })
+W.Main5:AddButton({ Title = "Bypass Survivor Limit", Description = "Click That Before U Gonna Recuit Survivor", Callback = function()
+    for i, val in ipairs(game:GetService("Workspace"):GetDescendants()) do
+        if val.ClassName == "ProximityPrompt" then
+            val.HoldDuration = 0
+        end
+    end
+end })
+W.Main5:AddButton({ Title = "Base ESP", Description = "U Cant Get Lost Now", Callback = function()
+    Instance.new("Highlight", game.Workspace.Base)
+end })
+W.Main5:AddButton({ Title = "All Zombies ESP", Description = "Click Again To Refresh", Callback = function()
+    for k, val in pairs(workspace:WaitForChild("MapZombies"):GetDescendants()) do
+        if val:IsA("Model") and not val:FindFirstChildOfClass("Highlight") then
+            Instance.new("Highlight", val)
+        end
+    end
+    task.wait(1)
+    for k, val in pairs(workspace:WaitForChild("WaveZombies"):GetDescendants()) do
+        if val:IsA("Model") and not val:FindFirstChildOfClass("Highlight") then
+            Instance.new("Highlight", val)
+        end
+    end
+end })
+W.Main5:AddButton({ Title = "Berry Bush ESP", Description = "Click Again To Refresh", Callback = function()
+    for k, val in pairs(workspace:WaitForChild("Natural"):GetDescendants()) do
+        if val:IsA("Model") and not val:FindFirstChildOfClass("Highlight") then
+            Instance.new("Highlight", val)
+        end
+    end
+end })
+W.Main5:AddButton({ Title = "Tree ESP", Description = "Click Again To Refresh", Callback = function()
+    for k, val in pairs(workspace:WaitForChild("Trees"):GetDescendants()) do
+        if val:IsA("Model") and not val:FindFirstChildOfClass("Highlight") then
+            Instance.new("Highlight", val)
+        end
+    end
+end })
+W.Main5:AddButton({ Title = "Humans ESP", Description = "Click Again To Refresh", Callback = function()
+    for k, val in pairs(workspace:WaitForChild("Humans"):GetDescendants()) do
+        if val:IsA("Model") and not val:FindFirstChildOfClass("Highlight") then
+            Instance.new("Highlight", val)
+        end
+    end
+end })
+W.Main2:AddButton({ Title = "Get 1 Survivor", Description = "Wait 1 Munite It Will Work", Callback = function()
+    game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("ScreenGui"):WaitForChild("NextDay"):WaitForChild("NextDay"):WaitForChild("NextDay"):WaitForChild("ConsoleClick"):FireServer("Survivors")
+end })
+W.Main2:AddButton({ Title = "Get 150 Money + 1 Skull", Description = "", Callback = function()
+    game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("ScreenGui"):WaitForChild("NextDay"):WaitForChild("NextDay"):WaitForChild("NextDay"):WaitForChild("ConsoleClick"):FireServer("Money")
+end })
+local options = loadedModule.Options
+W.Main2:AddToggle("AutoPress", { Title = "Kill All Wave Zombies", Default = false }):OnChanged(function()
+    local Q, N, w
+    print("Toggle changed:", options.AutoPress.Value)
+    while options.AutoPress.Value do
+        if game.Players.LocalPlayer.Backpack:FindFirstChild("Machete") then
+            for k, val in pairs(game:GetService("Workspace").WaveZombies:GetChildren()) do
+                Q = { val:FindFirstChildOfClass("Humanoid"), true }
+                N = game:GetService("Players").LocalPlayer.Backpack.Machete:WaitForChild("doDamage")
+                w = Q
+                N:FireServer(unpack(w))
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+local options_2 = loadedModule.Options
+W.Main2:AddToggle("AutoPress4", { Title = "Kill All Map Zombies", Default = false }):OnChanged(function()
+    local Q, N, w
+    print("Toggle changed:", options_2.AutoPress4.Value)
+    while options_2.AutoPress4.Value do
+        if game.Players.LocalPlayer.Backpack:FindFirstChild("Machete") then
+            for k, val in pairs(game:GetService("Workspace").MapZombies:GetChildren()) do
+                Q = { val:FindFirstChildOfClass("Humanoid"), true }
+                N = game:GetService("Players").LocalPlayer.Backpack.Machete:WaitForChild("doDamage")
+                w = Q
+                N:FireServer(unpack(w))
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+local options_3 = loadedModule.Options
+W.Main2:AddToggle("Auto5", { Title = "Auto Repair Base", Default = false }):OnChanged(function()
+    local Z, Q, N, w
+    print("Toggle changed:", options_3.Auto5.Value)
+    while options_3.Auto5.Value do
+        if game.Players.LocalPlayer.Backpack:FindFirstChild("Repair Tool") then
+            for k, v in pairs(game:GetService("Workspace").Base:GetChildren()) do
+                Z = { workspace:WaitForChild("Base"):WaitForChild("roof") }
+                Q = Z
+                N = game:GetService("Players").LocalPlayer:WaitForChild("Backpack"):WaitForChild("Repair Tool"):WaitForChild("HammerEvent")
+                w = Q
+                N:FireServer(unpack(w))
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+local options_4 = loadedModule.Options
+W.Main4:AddToggle("Auto", { Title = "Spawn Gold", Default = false }):OnChanged(function()
+    local position
+    print("Toggle changed:", options_4.Auto.Value)
+    while options_4.Auto.Value do
+        position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("gold1", CFrame.new(position.X, position.Y + 2, position.Z, 0.7180852890014648, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5)
+        task.wait(0.01)
+    end
+end)
+local options_5 = loadedModule.Options
+W.Main4:AddToggle("Auto7", { Title = "Spawn Iron", Default = false }):OnChanged(function()
+    local position
+    print("Toggle changed:", options_5.Auto7.Value)
+    while options_5.Auto7.Value do
+        position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("ore1", CFrame.new(position.X, position.Y + 2, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5)
+        task.wait(0.01)
+    end
+end)
+local options_6 = loadedModule.Options
+W.Main4:AddToggle("Auto4", { Title = "Spawn Wood", Default = false }):OnChanged(function()
+    local position
+    print("Toggle changed:", options_6.Auto4.Value)
+    while options_6.Auto4.Value do
+        position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("wood1", CFrame.new(position.X, position.Y + 2, position.Z, 0.7180852890014648, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5)
+        task.wait(0.01)
+    end
+end)
+local options_7 = loadedModule.Options
+W.Main4:AddToggle("Auto3", { Title = "Spawn Coal", Default = false }):OnChanged(function()
+    local position
+    print("Toggle changed:", options_7.Auto3.Value)
+    while options_7.Auto3.Value do
+        position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("coal1", CFrame.new(position.X, position.Y + 2, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5)
+        task.wait(0.01)
+    end
+end)
+local options_8 = loadedModule.Options
+W.Main4:AddToggle("Auto2", { Title = "Spawn Stone", Default = false }):OnChanged(function()
+    local position
+    print("Toggle changed:", options_8.Auto2.Value)
+    while options_8.Auto2.Value do
+        position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("stone1", CFrame.new(position.X, position.Y + 2, position.Z, 0.7180852890014648, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5)
+        task.wait(0.01)
+    end
+end)
+local options_9 = loadedModule.Options
+W.Main4:AddToggle("Auto6", { Title = "Spawn Berry", Default = false }):OnChanged(function()
+    local position
+    print("Toggle changed:", options_9.Auto6.Value)
+    while options_9.Auto6.Value do
+        position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("berry1", CFrame.new(position.X, position.Y + 2, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5)
+        task.wait(0.01)
+    end
+end)
+W.Main4:AddButton({ Title = "Spawn 100 Berry", Description = "Dont Press So Much Or Game Lagg", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("berry1", CFrame.new(position.X, position.Y + 3, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 100)
+end })
+W.Main4:AddButton({ Title = "Spawn 100 Woods", Description = "Dont Press So Much Or Game Lagg", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("wood1", CFrame.new(position.X, position.Y + 3, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 100)
+end })
+W.Main4:AddButton({ Title = "Spawn 100 Coals", Description = "Dont Press So Much Or Game Lagg", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("coal1", CFrame.new(position.X, position.Y + 3, position.Z, 0.7180852890014648, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 100)
+end })
+W.Main4:AddButton({ Title = "Spawn 100 Irons", Description = "Dont Press So Much Or Game Lagg", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("ore1", CFrame.new(position.X, position.Y + 3, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 100)
+end })
+W.Main4:AddButton({ Title = "Spawn 100 Stone", Description = "Dont Press So Much Or Game Lagg", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("stone1", CFrame.new(({ "stone1", CFrame.new(position.X, position.Y + 3, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 100 }).X, position.Y + 3, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 100)
+end })
+W.Main4:AddButton({ Title = "Spawn 100 Gold", Description = "Dont Press So Much Or Game Lagg", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("gold1", CFrame.new(position.X, position.Y + 3, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 100)
+end })
+local options_10 = loadedModule.Options
+W.Main2:AddToggle("AutoPress3", { Title = "Auto Skip Day", Default = false }):OnChanged(function()
+    print("Toggle changed:", options_10.AutoPress3.Value)
+    while options_10.AutoPress3.Value do
+        game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("SkipDay"):FireServer()
+        task.wait(0.1)
+    end
+end)
+W.Main2:AddButton({ Title = "Get Secret Badge", Description = "", Callback = function()
+    local cframe = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").CFrame
+    game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").CFrame = CFrame.new(1282, -16, 1125)
+    wait(3)
+    game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").CFrame = cframe
+end })
+W.Main2:AddButton({ Title = "Skip Day", Description = "50-200 Money Per Click", Callback = function()
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("SkipDay"):FireServer()
+end })
+W.Main2:AddButton({ Title = "Spawn Gold", Description = "", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("gold1", CFrame.new(position.X, position.Y + 2, position.Z, 0.71808528900146, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5)
+end })
+W.Main2:AddButton({ Title = "Crash Game Slowly", Description = "Deletes World", Callback = function()
+    local z, Q, B, e
+    for idx = 0, -800, -1 do
+        for j = -15, 15 do
+            z = j
+            for k = -15, 15 do
+                Q = { Vector3.new(game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position.X + z, idx, game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position.Z + k), Enum.Material.Grass, 6 }
+                B = game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("removeBlock")
+                e = Q
+                B:FireServer(unpack(e))
+            end
+        end
+        task.wait()
+    end
+end })
+W.Main2:AddButton({ Title = "Crash Game Faster", Description = "Spawns So Much Ores Cant Close", Callback = function()
+    local position = game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart").Position
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("CreateItem"):FireServer("coal1", CFrame.new(position.X, position.Y + 1000, position.Z, 0.7180852890014648, -0.035757958889008, 0.69503581523895, 0.25782227516174, 0.94129025936127, -0.21794530749321, -0.64643728733063, 0.33569931983948, 0.6851459145546), 0.5, 999999)
+end })
+local options_11 = loadedModule.Options
+W.Main3:AddToggle("AutoPress2", { Title = "INF AMMO", Default = false }):OnChanged(function()
+    local N, Z
+    print("Toggle changed:", options_11.AutoPress2.Value)
+    while options_11.AutoPress2.Value do
+        for k, val in pairs(game:GetService("Players").LocalPlayer.Character:GetDescendants()) do
+            N = val.Name == "CurrentAmmo"
+            Z = N or val.Name == "AmmoCapacity"
+            if Z then
+                val.Value = 9999
+            end
+        end
+        task.wait(0.01)
+    end
+end)
+local options_12 = loadedModule.Options
+W.Main3:AddToggle("AutoPress2", { Title = "INF AMMO 2", Default = false }):OnChanged(function()
+    local N, Z
+    print("Toggle changed:", options_12.AutoPress2.Value)
+    while options_12.AutoPress2.Value do
+        for k, val in pairs(game:GetService("Players").LocalPlayer.Backpack:GetDescendants()) do
+            N = val.Name == "CurrentAmmo"
+            Z = N or val.Name == "AmmoCapacity"
+            if Z then
+                val.Value = 9999
+            end
+        end
+        task.wait(0.01)
+    end
+end)
+W.Main3:AddButton({ Title = "Shotgun Ammo Multiplayer", Description = "80 Click When U Not Using GUN", Callback = function()
+    for k, val in pairs(game:GetService("Players").LocalPlayer.Backpack:GetDescendants()) do
+        if val.Name == "ArmorDamage" or (val.Name == "HitDamage" or val.Name == "NumProjectiles") then
+            val.Value = 80
+        end
+    end
+end })
+W.Main3:AddButton({ Title = "Shotgun Ammo Multiplayer 2", Description = "150 Click When U Not Using GUN LAGGY", Callback = function()
+    for k, val in pairs(game:GetService("Players").LocalPlayer.Backpack:GetDescendants()) do
+        if val.Name == "ArmorDamage" or (val.Name == "HitDamage" or val.Name == "NumProjectiles") then
+            val.Value = 150
+        end
+    end
+end })
+W.Main3:AddButton({ Title = "Rapid Fire", Description = "Click When U Not Using GUN All Executors Works", Callback = function()
+    for k, val in pairs(game:GetService("Players").LocalPlayer.Backpack:GetDescendants()) do
+        if val.Name == "ShotCooldown" or val.Name == "ShootCooldown" then
+            val.Value = 0.001
+        end
+    end
+end })
+W.Main3:AddButton({ Title = "No Recoil", Description = "Click When U Not Using GUN All Executors Works", Callback = function()
+    local N, Z, W, w
+    local Q = pairs
+    for k, val in pairs(game:GetService("Players").LocalPlayer.Backpack:GetDescendants()) do
+        N = val.Name == "RecoilMax"
+        Z = N
+        if not N then
+            W = Q
+            w = val.Name == "RecoilMin"
+            Z = w or (val.Name == "TotalRecoilMax" or val.Name == "RecoilDecay")
+            Q = W
+        end
+        if Z then
+            Q = "Value"
+            val.Value = 0
+        end
+    end
+end })
+W.Main3:AddButton({ Title = "No Spread", Description = "Click When U Not Using GUN All Executors Works", Callback = function()
+    for k, val in pairs(game:GetService("Players").LocalPlayer.Backpack:GetDescendants()) do
+        if val.Name == "MaxSpread" or val.Name == "MaxSpread" then
+            val.Value = 0
+        end
+    end
+end })
+W.Main3:AddButton({ Title = "Equip All Guns", Description = "", Callback = function()
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+    game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool").Parent = game.Players.LocalPlayer.Character
+end })
+W.Player:AddButton({ Title = "Super Speed", Description = "Die To Reset", Callback = function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100
+end })
+W.Player:AddButton({ Title = "Super Jump", Description = "Die To Reset", Callback = function()
+    game.Players.LocalPlayer.Character.Humanoid.JumpPower = 200
+end })
+options_12.Auto:SetValue(false)
+options_12.Auto2:SetValue(false)
+options_12.Auto3:SetValue(false)
+options_12.Auto4:SetValue(false)
+options_12.Auto5:SetValue(false)
+options_12.Auto6:SetValue(false)
+options_12.Auto7:SetValue(false)
+options_12.AutoPress:SetValue(false)
+options_12.AutoPress2:SetValue(false)
+options_12.AutoPress3:SetValue(false)
+options_12.AutoPress4:SetValue(false)
+loadedModule_2:SetLibrary(loadedModule)
+loadedModule_3:SetLibrary(loadedModule)
+loadedModule_2:IgnoreThemeSettings()
+loadedModule_2:SetIgnoreIndexes({  })
+loadedModule_3:SetFolder("FluentScriptHub")
+loadedModule_2:SetFolder("FluentScriptHub/specific-game")
+loadedModule_3:BuildInterfaceSection(W.Settings)
+loadedModule_2:BuildConfigSection(W.Settings)
+Window:SelectTab(5)
+loadedModule:Notify({ Title = "KGuestCheatsJ", Content = "The script has been Succesfully Loaded.", Duration = 10 })
+loadedModule_2:LoadAutoloadConfig()
+wait(5)
+setclipboard("https://discord.gg/XmbxNB4qs6")
+loadedModule:Notify({ Title = "Discord Server", Content = "Discord Server Link Copyied To Your Clipboard", Duration = 6 })
