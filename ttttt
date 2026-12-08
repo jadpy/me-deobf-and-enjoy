@@ -1,0 +1,1076 @@
+local loadedModule = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local localPlayer = Players.LocalPlayer
+local upv_32 = localPlayer.Character or localPlayer.CharacterAdded:Wait()
+local humanoid = upv_32:WaitForChild("Humanoid")
+local blueprints = localPlayer:WaitForChild("PlayerStats"):WaitForChild("Blueprints")
+local stats = upv_32:FindFirstChild("Stats")
+if stats then
+    stats:FindFirstChild("Stamina")
+end
+if stats then
+    stats:FindFirstChild("CombatStamina")
+end
+if stats then
+    stats:FindFirstChild("ClashStrength")
+end
+if stats then
+    stats:FindFirstChild("RunSpeed")
+end
+if stats then
+    stats:FindFirstChild("CanRun")
+end
+local upv_35 = stats and stats:FindFirstChild("CanEquipItems")
+if stats then
+    stats:FindFirstChild("CrouchSpeed")
+end
+ReplicatedStorage:WaitForChild("GameStuff"):WaitForChild("Remotes")
+local currentcamera = Workspace.CurrentCamera
+local misc = Workspace:WaitForChild("Misc")
+local function Nn(arg1, arg2)
+    local ok_2, result = pcall(arg1.GetAttribute, arg1, arg2)
+    return ok_2 and result or nil
+end
+local ai_2 = misc:WaitForChild("AI")
+local upv_43 = 0
+local upv_44 = {  }
+local upv_39 = nil
+local upv_40 = {  }
+local upv_36 = false
+local function upv_37(arg1)
+    if upv_40[arg1] then
+        upv_40[arg1]:Disconnect()
+        upv_40[arg1] = nil
+    end
+end
+local function notify()
+    if not upv_39 then
+        loadedModule:Notify({ Title = "VirtualInputManager not loaded", Content = "Make sure you pressed Adonis AntiCheat Bypass button", Duration = 15, Image = "keyboard" })
+    end
+end
+task.spawn(function()
+    while not upv_36 do
+        task.wait(0.1)
+    end
+    task.wait(0.2)
+    upv_39 = game:GetService("VirtualInputManager")
+    print("VirtualInputManager loaded!")
+end)
+local Window = loadedModule:CreateWindow({ Name = "Kepler 2.1 | Recode", Icon = 0, LoadingTitle = "Kepler 2.1 | Recode", LoadingSubtitle = "insane update fr...", ShowText = "Rayfield", Theme = "Default", ToggleUIKeybind = "K", DisableRayfieldPrompts = false, DisableBuildWarnings = false, ConfigurationSaving = { Enabled = true, FolderName = "KeplerHub", FileName = "ChainConfig" }, Discord = { Enabled = true, Invite = "ZHT96ECWQs", RememberJoins = true }, KeySystem = false })
+local Xn = Window:CreateTab("Main", 4483362458)
+Xn:CreateLabel("So main tab has like nothing but FullBright,", "clipboard-pen-line")
+Xn:CreateButton({ Name = "Adonis AntiCheat Bypass", Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Pixeluted/adoniscries/refs/heads/main/Source.lua"))()
+    upv_36 = true
+end })
+loadedModule:Notify({ Title = "Faq", Content = "Actually made by Anti on dc server not unknown", Duration = 15, Image = 7488932274 })
+Xn:CreateButton({ Name = "Copy Discord Invite Link", Callback = function()
+    setclipboard("discord.gg/ZHT96ECWQs")
+    loadedModule:Notify({ Title = "Invite Link Copied", Content = "The Discord invitation has been copied to your clipboard. Share it wisely.", Duration = 7, Image = 9058466125 })
+end })
+Xn:CreateToggle({ Name = "Detect All Special Players", CurrentValue = false, Flag = "DetectAllToggle", Callback = function()
+    local Players_2 = game:GetService("Players")
+    local d
+    local getplayers
+    d = { ["Special Thanks"] = { "Mylezeezz", "Sir_Mason13", "jasper_creations", "ItzRoboMaggot", "CyroTr00per" }, Contributer = { "JankCorp", "JakeDravioli", "1Boomah" }, Tester = { "MikoSfx", "Lgl_frijol", "xF_alse", "FluxedThoughts", "Blackcoolia", "Crinsikle", "HolyBlanks", "mightyasher", "ROV3RRO", "Oce1rosTheConsum3d", "Tsunantt", "Shark_bossx007", "AgentCatto", "ashinvy", "roblox_user_841257226" }, ["Mod/Admin"] = { "As3tra1", "GetRightDawg", "N0XMANIAC", "Benthesoccerone", "Megamind184", "OrekLus1", "maravilye2312", "euphoria4830", "XHttpkeVin", "ddelus1", "Chromixx_WasTaken" }, Manager = { "fraudTheSecond", "IAmUnderAMask" }, Dev = { "Yurixzaaa", "SSpreezzy" } }
+    local upv_53 = {  }
+    for key, val in pairs(d) do
+        for i, val in ipairs(val) do
+            upv_53[val] = key
+        end
+    end
+    local function notify_2(arg1, arg2)
+        local d = upv_53[arg1]
+        if d then
+            loadedModule:Notify({ Title = d .. " Detected", Content = "Detected " .. arg1 .. (arg2 and "has joined" or " in the game."), Duration = 15, Image = 4815660197 })
+        end
+    end
+    getplayers = Players_2.GetPlayers
+    Players_2.PlayerAdded:Connect(function(arg1)
+        if upv_53[arg1.Name] then
+            notify_2(arg1.Name, true)
+        end
+    end)
+    for m, t in getplayers(Players_2) do
+        if upv_53[t.Name] then
+            notify_2(t.Name, false)
+        end
+    end
+end })
+Xn:CreateButton({ Name = "No Fog", Callback = function()
+    Lighting.FogEnd = 1000000
+    Lighting:GetPropertyChangedSignal("FogEnd"):Connect(function()
+        Lighting.FogEnd = 1000000
+    end)
+    for i, val in ipairs(Lighting:GetDescendants()) do
+        if val:IsA("Atmosphere") then
+            val.Density = 0
+            val:GetPropertyChangedSignal("Density"):Connect(function()
+                val.Density = 0
+            end)
+        end
+    end
+    Lighting.DescendantAdded:Connect(function(arg1)
+        local upv_70 = arg1
+        if upv_70:IsA("Atmosphere") then
+            upv_70.Density = 0
+            upv_70:GetPropertyChangedSignal("Density"):Connect(function()
+                upv_70.Density = 0
+            end)
+        end
+    end)
+end })
+Xn:CreateButton({ Name = "Full Bright", Callback = function()
+    local function setPerformanceMode()
+        Lighting.Brightness = 1
+        Lighting.ClockTime = 12
+        Lighting.FogEnd = 1000000
+        Lighting.GlobalShadows = false
+        Lighting.Ambient = Color3.fromRGB(178, 178, 178)
+    end
+    setPerformanceMode()
+    Lighting:GetPropertyChangedSignal("Brightness"):Connect(setPerformanceMode)
+    Lighting:GetPropertyChangedSignal("ClockTime"):Connect(setPerformanceMode)
+    Lighting:GetPropertyChangedSignal("FogEnd"):Connect(setPerformanceMode)
+    Lighting:GetPropertyChangedSignal("GlobalShadows"):Connect(setPerformanceMode)
+    Lighting:GetPropertyChangedSignal("Ambient"):Connect(setPerformanceMode)
+end })
+Xn:CreateDivider()
+Xn:CreateButton({ Name = "ThirdPerson", Callback = function()
+    localPlayer.CameraMode = Enum.CameraMode.Classic
+    localPlayer.CameraMaxZoomDistance = 1000
+    localPlayer.CameraMinZoomDistance = 0.5
+end })
+Xn:CreateButton({ Name = "Remove sack on head", Callback = function()
+    local sack = upv_32:FindFirstChild("Sack")
+    if sack and sack:FindFirstChild("SurfaceAppearance") then
+        sack.SurfaceAppearance:Destroy()
+    end
+end })
+Xn:CreateToggle({ Name = "CanEquipItems", CurrentValue = false, Flag = "CanEquipToggle", Callback = function(arg1)
+    upv_37("CanEquipItems")
+    if arg1 then
+        upv_40.CanEquipItems = RunService.RenderStepped:Connect(function()
+            if upv_35 then
+                upv_35.Value = true
+            end
+        end)
+    end
+end })
+Xn:CreateToggle({ Name = "BeingClashed - idk its just disables parry finish thing when block anim end", CurrentValue = false, Flag = "BeingClashedToggle", Callback = function(arg1)
+    upv_37("BeingClashed")
+    if arg1 then
+        upv_40.BeingClashed = RunService.RenderStepped:Connect(function()
+            humanoid:SetAttribute("BeingClashed", false)
+        end)
+    end
+end })
+local jn = Window:CreateTab("Gui", "terminal")
+jn:CreateToggle({ Name = "Deconstructor Gui", CurrentValue = false, Flag = "DeconstructorToggle", Callback = function()
+    local deconstructor = localPlayer:WaitForChild("PlayerGui"):WaitForChild("Ingame"):WaitForChild("Deconstructor")
+    deconstructor.Visible = not deconstructor.Visible
+end })
+jn:CreateToggle({ Name = "Workbench Gui", CurrentValue = false, Flag = "WorkbenchToggle", Callback = function()
+    local workbench = localPlayer:WaitForChild("PlayerGui"):WaitForChild("Ingame"):WaitForChild("Workbench")
+    workbench.Visible = not workbench.Visible
+end })
+jn:CreateToggle({ Name = "Shop Gui", CurrentValue = false, Flag = "ShopToggle", Callback = function()
+    local shop = localPlayer:WaitForChild("PlayerGui"):WaitForChild("Ingame"):WaitForChild("Shop")
+    shop.Visible = not shop.Visible
+end })
+local In = Window:CreateTab("experimental", "flask-conical")
+In:CreateLabel("Use it at your own risk it may get detected by server script, Make sure that u removed adonis anticheat, half of these is not working lol", "circle-alert")
+In:CreateToggle({ Name = "Anti Longer Dodge CoolDown", CurrentValue = false, Flag = "AntiLongDodge", Callback = function(arg1)
+    local x
+    upv_37("AntiDodge")
+    local upv_56 = { LongDodgeCD = true, LongerDodgeCD = true }
+    local gameMt = getrawmetatable(game)
+    local oldIndex = gameMt.__index
+    local oldNamecall = gameMt.__namecall
+    local X = {  }
+    if arg1 then
+        setreadonly(gameMt, false)
+        gameMt.__index = newcclosure(function(arg1, arg2)
+            if upv_56[arg2] then
+                return nil
+            end
+            return oldIndex(arg1, arg2)
+        end)
+        gameMt.__namecall = newcclosure(function(q, ...)
+            local X
+            local d = getnamecallmethod()
+            if (d == "FindFirstChild" or d == "WaitForChild") and upv_56[({ ... })[1]] then
+                return nil
+            end
+            if d == "GetChildren" or d == "GetDescendants" then
+                X = {  }
+                for i, val in ipairs(oldNamecall(q, ...)) do
+                    if not upv_56[val.Name] then
+                        table.insert(X, val)
+                    end
+                end
+                return X
+            end
+            return oldNamecall(q, ...)
+        end)
+        setreadonly(gameMt, true)
+        table.insert(X, game.DescendantAdded:Connect(function(arg1)
+            local upv_71 = arg1
+            if upv_56[upv_71.Name] then
+                task.defer(function()
+                    pcall(function()
+                        upv_71:Destroy()
+                    end)
+                end)
+            end
+        end))
+        x = function(character)
+            local humanoid_2 = character:WaitForChild("Humanoid")
+            upv_37("AntiDodge")
+            upv_40.AntiDodge = RunService.RenderStepped:Connect(function()
+                local X
+                for i, val in ipairs(humanoid_2:GetChildren()) do
+                    if upv_56[val.Name] then
+                        pcall(function()
+                            val:Destroy()
+                        end)
+                        X = localPlayer.PlayerGui.Ingame.MechanicsFrame.Cooldowns:FindFirstChild(val.Name)
+                        if X then
+                            X.Visible = false
+                        end
+                    end
+                end
+            end)
+        end
+        x(localPlayer.Character or localPlayer.CharacterAdded:Wait())
+        localPlayer.CharacterAdded:Connect(x)
+        upv_40.AntiDodgeHooks = { mt = gameMt, oldIndex = oldIndex, oldNamecall = oldNamecall, conns = X }
+    else
+        x = upv_40.AntiDodgeHooks
+        if x then
+            setreadonly(x.mt, false)
+            x.mt.__index = x.oldIndex
+            x.mt.__namecall = x.oldNamecall
+            setreadonly(x.mt, true)
+            for i, val in ipairs(x.conns) do
+                val:Disconnect()
+            end
+            upv_40.AntiDodgeHooks = nil
+        end
+    end
+end })
+In:CreateToggle({ Name = "Auto Tomahawk QTE & Machete Parry", CurrentValue = false, Flag = "AutoQTE", Callback = function(arg1)
+    local f
+    if not upv_39 then
+        notify()
+    end
+    upv_37("AutoQTE")
+    if arg1 then
+        f = function()
+            local qtetoma = localPlayer:WaitForChild("PlayerGui"):WaitForChild("Ingame"):WaitForChild("MechanicsFrame"):WaitForChild("QTEToma")
+            local imagebutton = qtetoma:WaitForChild("ImageButton")
+            upv_37("AutoQTE")
+            upv_40.AutoQTE = RunService.RenderStepped:Connect(function()
+                local f
+                if qtetoma.Visible then
+                    f = Enum.KeyCode[imagebutton:WaitForChild("PC").Text:upper()]
+                    if f and upv_39 then
+                        task.wait(0.05 + math.random() * 0.02)
+                        upv_39:SendKeyEvent(true, f, false, game)
+                        task.wait(0.05)
+                        upv_39:SendKeyEvent(false, f, false, game)
+                    end
+                end
+            end)
+        end
+        f(localPlayer.Character or localPlayer.CharacterAdded:Wait())
+        localPlayer.CharacterAdded:Connect(f)
+    end
+end })
+In:CreateToggle({ Name = "Clash CoolDown Bypass", CurrentValue = false, Flag = "ClashCD", Callback = function(arg1)
+    local f
+    upv_37("ClashBypass")
+    if arg1 then
+        f = function(character)
+            local humanoid_2 = character:WaitForChild("Humanoid")
+            upv_37("ClashBypass")
+            upv_40.ClashBypass = RunService.RenderStepped:Connect(function()
+                local noclash
+                local clashcd = humanoid_2:FindFirstChild("ClashCD")
+                if clashcd then
+                    _G.ClashCD = false
+                    if localPlayer.PlayerGui:FindFirstChild("Ingame") and localPlayer.PlayerGui.Ingame:FindFirstChild("MechanicsFrame") then
+                        noclash = localPlayer.PlayerGui.Ingame.MechanicsFrame.Cooldowns:FindFirstChild("NoClash")
+                        if noclash and noclash.Visible == true then
+                            noclash.Text = "Not working [NO CLASH]"
+                        end
+                    end
+                    clashcd:Destroy()
+                end
+            end)
+        end
+        f(localPlayer.Character or localPlayer.CharacterAdded:Wait())
+        localPlayer.CharacterAdded:Connect(f)
+    end
+end })
+In:CreateToggle({ Name = "Auto Choke Dodge - recommended to have ping under 200, not accurate", CurrentValue = false, Flag = "AutoChokeQToggle", Callback = function(arg1)
+    upv_37("AutoChokeQ")
+    if not arg1 then
+        return
+    elseif not upv_39 then
+        notify()
+        return
+    else
+        upv_40.AutoChokeQ = RunService.RenderStepped:Connect(function()
+            local w, X, x, C
+            for k, val in pairs(ai_2:GetChildren()) do
+                if val:IsA("Model") then
+                    w = val:GetAttribute("ChokeMeter")
+                    X = upv_44[val]
+                    if w then
+                        x = tick()
+                        if x - upv_43 >= 0.2 then
+                            C = w == 95 or w == 100
+                            if C then
+                                upv_43 = x
+                                print("Choke 95/100 detected, pressing Q for AI:", val.Name)
+                                upv_39:SendKeyEvent(true, Enum.KeyCode.Q, false, game)
+                                upv_39:SendKeyEvent(false, Enum.KeyCode.Q, false, game)
+                            else
+                                C = X and (X > 75 and (w == 0 and (X ~= 95 and X ~= 100)))
+                                if C then
+                                    upv_43 = x
+                                    print("Choke reset detected, pressing Q for AI:", val.Name)
+                                    upv_39:SendKeyEvent(true, Enum.KeyCode.Q, false, game)
+                                    upv_39:SendKeyEvent(false, Enum.KeyCode.Q, false, game)
+                                end
+                            end
+                        end
+                        upv_44[val] = w
+                    end
+                end
+            end
+        end)
+        localPlayer.CharacterAdded:Connect(function()
+            upv_37("AutoChokeQ")
+            upv_44 = {  }
+            upv_40.AutoChokeQ = RunService.RenderStepped:Connect(function()
+                local w, X, x, C
+                for k, val in pairs(ai_2:GetChildren()) do
+                    if val:IsA("Model") then
+                        w = val:GetAttribute("ChokeMeter")
+                        X = upv_44[val]
+                        if w then
+                            x = tick()
+                            if x - upv_43 >= 0.2 then
+                                C = w == 95 or w == 100
+                                if C then
+                                    upv_43 = x
+                                    upv_39:SendKeyEvent(true, Enum.KeyCode.Q, false, game)
+                                    upv_39:SendKeyEvent(false, Enum.KeyCode.Q, false, game)
+                                else
+                                    C = X and (X > 75 and (w == 0 and (X ~= 95 and X ~= 100)))
+                                    if C then
+                                        upv_43 = x
+                                        upv_39:SendKeyEvent(true, Enum.KeyCode.Q, false, game)
+                                        upv_39:SendKeyEvent(false, Enum.KeyCode.Q, false, game)
+                                    end
+                                end
+                            end
+                            upv_44[val] = w
+                        end
+                    end
+                end
+            end)
+        end)
+        return
+    end
+end })
+In:CreateToggle({ Name = "Auto Avoid Chain GroundSlam", CurrentValue = false, Flag = "AutoSlam", Callback = function(arg1)
+    local f
+    upv_37("SlamEvade")
+    if arg1 then
+        f = function()
+            upv_37("SlamEvade")
+            upv_40.SlamEvade = RunService.Heartbeat:Connect(function()
+                local m, C, x, I, t, j
+                local a = localPlayer.Character and localPlayer.Character:FindFirstChild("HumanoidRootPart")
+                if not a then
+                    return
+                end
+                for i, val in ipairs(ai_2:GetChildren()) do
+                    m = Nn(val, "Burst")
+                    C = m
+                    x = val:FindFirstChild("HumanoidRootPart")
+                    if m then
+                        I = type(m) == "number"
+                        t = I and (m >= 100 and x)
+                        C = t
+                    end
+                    if C then
+                        if (a.Position - x.Position).Magnitude < 40 then
+                            t = (a.Position - x.Position).Unit
+                            j = math.rad(math.random(-120, 120))
+                            a.CFrame = CFrame.new(a.Position + Vector3.new(t.X * math.cos(j) - t.Z * math.sin(j), 0, t.X * math.sin(j) + t.Z * math.cos(j)).Unit * 50 + Vector3.new(0, math.random(3, 6), 0))
+                        end
+                    end
+                end
+            end)
+        end
+        f()
+        localPlayer.CharacterAdded:Connect(f)
+    end
+end })
+In:CreateToggle({ Name = "Anti No Block", CurrentValue = false, Flag = "AntiBlock", Callback = function(arg1)
+    if not upv_39 then
+        notify()
+    end
+    if not arg1 then
+        upv_37("AntiBlock")
+        return
+    end
+    local localPlayer_2 = game.Players.LocalPlayer
+    local function d()
+        if upv_40.AntiBlock then
+            upv_37("AntiBlock")
+        end
+        upv_40.AntiBlock = RunService.Heartbeat:Connect(function()
+            local gameMt, clashunavailable
+            if _G.parryDisabled then
+                gameMt = getrawmetatable(game)
+                setreadonly(gameMt, false)
+                gameMt.__index = newcclosure(function(arg1, arg2)
+                    if arg2 == "Clash" then
+                        return true
+                    end
+                    return gameMt.__index(arg1, arg2)
+                end)
+                setreadonly(gameMt, true)
+                _G.parryDisabled = false
+                clashunavailable = localPlayer_2.PlayerGui.Ingame.MechanicsFrame.Cooldowns:FindFirstChild("ClashUnavailable")
+                if clashunavailable and clashunavailable.Visible == true then
+                    clashunavailable.Text = "Not Working [NO BLOCK]"
+                end
+            end
+        end)
+    end
+    d()
+    localPlayer_2.CharacterAdded:Connect(d)
+end })
+local Jn = Window:CreateTab("Combat", "swords")
+Jn:CreateToggle({ Name = "Infinite Stamina", CurrentValue = false, Flag = "InfStam", Callback = function(arg1)
+    local f
+    upv_37("Stamina")
+    if arg1 then
+        f = function(arg1)
+            local stamina = arg1:WaitForChild("Stats"):WaitForChild("Stamina")
+            upv_37("Stamina")
+            upv_40.Stamina = RunService.Heartbeat:Connect(function()
+                if stamina.Value < 100 then
+                    stamina.Value = 100
+                end
+            end)
+        end
+        f(localPlayer.Character or localPlayer.CharacterAdded:Wait())
+        localPlayer.CharacterAdded:Connect(f)
+    end
+end })
+Jn:CreateToggle({ Name = "Inf Combat Stamina", CurrentValue = false, Flag = "InfCom", Callback = function(arg1)
+    local f
+    upv_37("Combat")
+    if arg1 then
+        f = function(arg1)
+            local combatstamina = arg1:WaitForChild("Stats"):WaitForChild("CombatStamina")
+            upv_37("Combat")
+            upv_40.Combat = RunService.Heartbeat:Connect(function()
+                if combatstamina.Value < 100 then
+                    combatstamina.Value = 100
+                end
+            end)
+        end
+        f(localPlayer.Character or localPlayer.CharacterAdded:Wait())
+        localPlayer.CharacterAdded:Connect(f)
+    end
+end })
+Jn:CreateToggle({ Name = "ClashWin", CurrentValue = false, Flag = "ClashS", Callback = function(arg1)
+    local f
+    upv_37("Clash")
+    if arg1 then
+        f = function(arg1)
+            local clashstrength = arg1:WaitForChild("Stats"):FindFirstChild("ClashStrength")
+            if clashstrength then
+                upv_37("Clash")
+                upv_40.Clash = RunService.Heartbeat:Connect(function()
+                    if clashstrength.Value < 100 then
+                        clashstrength.Value = 100
+                    end
+                end)
+            end
+        end
+        f(localPlayer.Character or localPlayer.CharacterAdded:Wait())
+        localPlayer.CharacterAdded:Connect(f)
+    end
+end })
+Jn:CreateToggle({ Name = "Aimbot rewrite", CurrentValue = false, Flag = "Toggle1", Callback = function(arg1)
+    local upv_60, upv_61, Q
+    local q = arg1
+    if upv_40.Aimbot then
+        for i, val in ipairs(upv_40.Aimbot) do
+            val:Disconnect()
+        end
+        upv_40.Aimbot = nil
+    end
+    if q then
+        upv_60 = false
+        upv_61 = nil
+        Q = function()
+            upv_40.Aimbot = { UserInputService.InputBegan:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseButton2 then
+                    upv_60 = true
+                    upv_61 = nil
+                end
+            end), UserInputService.InputEnded:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseButton2 then
+                    upv_60 = false
+                end
+            end), RunService.Heartbeat:Connect(function()
+                local mathHuge, w, x
+                if upv_60 then
+                    mathHuge = math.huge
+                    for i, val in ipairs(ai_2:GetChildren()) do
+                        w = val:FindFirstChild("HumanoidRootPart")
+                        if w then
+                            x = (currentcamera.CFrame.Position - w.Position).Magnitude
+                            if x < mathHuge then
+                                upv_61 = w
+                                mathHuge = x
+                            end
+                        end
+                    end
+                    if upv_61 and upv_61.Parent then
+                        currentcamera.CFrame = CFrame.new(currentcamera.CFrame.Position, upv_61.Position)
+                    end
+                end
+            end) }
+        end
+        Q()
+        localPlayer.CharacterAdded:Connect(Q)
+    end
+end })
+Jn:CreateToggle({ Name = "NoClip", CurrentValue = false, Flag = "NoClip", Callback = function(arg1)
+    upv_37("NoClip")
+    if not arg1 then
+        return
+    end
+    upv_40.NoClip = RunService.Stepped:Connect(function()
+        if localPlayer.Character then
+            for i, val in ipairs(localPlayer.Character:GetDescendants()) do
+                if val:IsA("BasePart") and val.CanCollide then
+                    val.CanCollide = false
+                end
+            end
+        end
+    end)
+end })
+Jn:CreateToggle({ Name = "Silent Aimbot (Auto Target)", CurrentValue = false, Flag = "SilentAimbot", Callback = function(arg1)
+    _G.SilentAimbot = arg1
+end })
+Jn:CreateToggle({ Name = "No Recoil & Spread", CurrentValue = false, Flag = "NoRecoilSpread", Callback = function(arg1)
+    _G.NoRecoilSpread = arg1
+end })
+Jn:CreateToggle({ Name = "Winchester Bar Fill", CurrentValue = false, Flag = "WinchesterBuff", Callback = function(arg1)
+    upv_37("WinchesterBuff")
+    if not arg1 then
+        return
+    end
+    upv_40.WinchesterBuff = RunService.Heartbeat:Connect(function()
+        local winchester
+        local character = localPlayer.Character
+        if character then
+            winchester = character:FindFirstChild("Winchester")
+            if winchester and winchester:FindFirstChild("Charge") then
+                winchester.Charge.Value = 100
+            end
+        end
+    end)
+end })
+Jn:CreateToggle({ Name = "Hitbox Expander (AI)", CurrentValue = false, Flag = "HitboxExpander", Callback = function(arg1)
+    local w
+    upv_37("HitboxExpander")
+    if not arg1 then
+        for i, val in ipairs(ai_2:GetChildren()) do
+            w = val:FindFirstChild("HumanoidRootPart")
+            if w then
+                w.Size = Vector3.new(2, 2, 1)
+                w.Transparency = 1
+            end
+        end
+        return
+    end
+    upv_40.HitboxExpander = RunService.RenderStepped:Connect(function()
+        local w
+        for i, val in ipairs(ai_2:GetChildren()) do
+            w = val:FindFirstChild("HumanoidRootPart")
+            if w then
+                w.Size = Vector3.new(15, 15, 15)
+                w.Transparency = 0.6
+                w.CanCollide = false
+            end
+        end
+    end)
+end })
+Jn:CreateToggle({ Name = "Inf Combat Knife", CurrentValue = false, Flag = "KeepCombatKnife", Callback = function(arg1)
+    _G.KeepCombatKnife = arg1
+end })
+local upv_47 = 40
+local upv_48 = 40
+Jn:CreateToggle({ Name = "Crucifix Abuse (no item needed)", CurrentValue = false, Flag = "CrucifixAbuse", Callback = function(arg1)
+    upv_37("CrucifixAbuse")
+    if not arg1 then
+        return
+    end
+    upv_40.CrucifixAbuse = RunService.Heartbeat:Connect(function()
+        local X
+        local w = localPlayer.Character
+        local q = w
+        local remote
+        local f = w and q:FindFirstChild("HumanoidRootPart")
+        local Q
+        local d = ai_2:FindFirstChild("CHAIN") or Workspace:FindFirstChild("Misc") and (Workspace.Misc:FindFirstChild("AI") and Workspace.Misc.AI:FindFirstChild("CHAIN"))
+        Q = d and d:FindFirstChild("HumanoidRootPart")
+        if f and (Q and (f.Position - Q.Position).Magnitude <= upv_47) then
+            w = q:FindFirstChild("CharacterHandler")
+            X = w and (w:FindFirstChild("Contents") and w.Contents:FindFirstChild("Remotes"))
+            remote = X and X:FindFirstChild("Interact")
+            if remote then
+                remote:FireServer("Crucifix", d)
+            end
+        end
+    end)
+end })
+Jn:CreateSlider({ Name = "Trigger Distance", Range = { 10, 100 }, Increment = 5, Suffix = "studs", CurrentValue = 40, Flag = "CrucifixDistance", Callback = function(arg1)
+    upv_47 = arg1
+end })
+Jn:CreateSlider({ Name = "Stun Distance", Range = { 10, 100 }, Increment = 5, Suffix = "studs", CurrentValue = 40, Flag = "ChainStunDistance", Callback = function(arg1)
+    upv_48 = arg1
+end })
+Jn:CreateToggle({ Name = "Always Chain Stun (uses crucifix)", CurrentValue = false, Flag = "AlwaysChainStun", Callback = function(arg1)
+    upv_37("AlwaysChainStun")
+    if not arg1 then
+        return
+    end
+    upv_40.AlwaysChainStun = RunService.Heartbeat:Connect(function()
+        local X
+        local w = localPlayer.Character
+        local q = w
+        local remote
+        local f = w and q:FindFirstChild("HumanoidRootPart")
+        local Q
+        local d = ai_2:FindFirstChild("CHAIN") or Workspace:FindFirstChild("Misc") and (Workspace.Misc:FindFirstChild("AI") and Workspace.Misc.AI:FindFirstChild("CHAIN"))
+        Q = d and d:FindFirstChild("HumanoidRootPart")
+        if f and (Q and (f.Position - Q.Position).Magnitude <= upv_48) then
+            w = q:FindFirstChild("CharacterHandler")
+            X = w and (w:FindFirstChild("Contents") and w.Contents:FindFirstChild("Remotes"))
+            remote = X and X:FindFirstChild("Interact")
+            if remote then
+                remote:FireServer("Stun", d)
+            end
+        end
+    end)
+end })
+local upv_49 = 40
+Jn:CreateToggle({ Name = "GodMode", CurrentValue = false, Flag = "GodMode", Callback = function(arg1)
+    upv_37("GodMode")
+    if not arg1 then
+        return
+    end
+    upv_40.GodMode = RunService.Stepped:Connect(function()
+        local w = localPlayer.Character
+        local q = w
+        local f = w and q:FindFirstChild("HumanoidRootPart")
+        local Q
+        local d = ai_2:FindFirstChild("CHAIN") or Workspace:FindFirstChild("Misc") and (Workspace.Misc:FindFirstChild("AI") and Workspace.Misc.AI:FindFirstChild("CHAIN"))
+        Q = d and d:FindFirstChild("HumanoidRootPart")
+        if f and (Q and (f.Position - Q.Position).Magnitude <= upv_49) then
+            w = q:FindFirstChild("Humanoid")
+            if w then
+                w.Health = w.MaxHealth
+            end
+        end
+    end)
+end })
+Jn:CreateSlider({ Name = "GodMode Distance", Range = { 10, 100 }, Increment = 5, Suffix = "studs", CurrentValue = 40, Flag = "GodModeDistance", Callback = function(arg1)
+    upv_49 = arg1
+end })
+local upv_50 = 20
+Jn:CreateToggle({ Name = "Kill Poor Chain", CurrentValue = false, Flag = "KillChain", Callback = function(arg1)
+    local upv_62 = arg1
+    upv_37("KillChain")
+    if not upv_62 then
+        return
+    end
+    upv_40.KillChain = task.spawn(function()
+        local f, q
+        while upv_62 and upv_40.KillChain do
+            q = ai_2:FindFirstChild("CHAIN") or Workspace:FindFirstChild("Misc") and (Workspace.Misc:FindFirstChild("AI") and Workspace.Misc.AI:FindFirstChild("CHAIN"))
+            f = ReplicatedStorage:FindFirstChild("GameStuff") and ReplicatedStorage.GameStuff:FindFirstChild("Remotes")
+            if q and (f and f:FindFirstChild("Damage")) then
+                f.Damage:FireServer(q, 999999)
+            end
+            task.wait(1 / upv_50)
+        end
+    end)
+end })
+local Kn = { 1, 50 }
+Jn:CreateSlider({ Name = "Kill Chain Inflict Rate", Range = Kn, Increment = 5, Suffix = "/s", CurrentValue = 20, Flag = "KillChainRate", Callback = function(arg1)
+    upv_50 = arg1
+end })
+local Fn = Window:CreateTab("Give Item", "gift")
+Fn:CreateButton({ Name = "Unlock Artifacts Blueprint (Quest)", Callback = function()
+    local q = ReplicatedStorage:FindFirstChild("GameStuff") and ReplicatedStorage.GameStuff:FindFirstChild("Remotes")
+    if q and q:FindFirstChild("Quest") then
+        q.Quest:FireServer("ArtifactsBlueprint")
+        loadedModule:Notify({ Title = "Quest", Content = "Artifacts Blueprint Unlocked", Duration = 3 })
+    end
+end })
+Kn = { "AK47", "Deagle", "DoubleBarrel", "M1911", "Crucifix" }
+for i, val in ipairs(Kn) do
+    Fn:CreateButton({ Name = "Give " .. val, Callback = function()
+        local character = localPlayer.Character
+        if character then
+            character:FindFirstChild("Items")
+        end
+        if character then
+            character:FindFirstChild("Stats")
+        end
+        local Q = ReplicatedStorage:FindFirstChild("GameStuff") and ReplicatedStorage.GameStuff:FindFirstChild("Remotes")
+        if Q and Q:FindFirstChild("GiveItem") then
+            Q.GiveItem:FireServer(val)
+        elseif Q and Q:FindFirstChild("SpawnItem") then
+            Q.SpawnItem:FireServer(val)
+        end
+        loadedModule:Notify({ Title = "Item", Content = "Given " .. val, Duration = 2 })
+    end })
+end
+local on = Window:CreateTab("DDoS", "wifi")
+local upv_52 = 15
+on:CreateToggle({ Name = "DDos", CurrentValue = false, Flag = "DDoSActive", Callback = function(arg1)
+    upv_37("DDoS")
+    if not arg1 then
+        return
+    end
+    upv_40.DDoS = task.spawn(function()
+        local q = ReplicatedStorage:FindFirstChild("GameStuff") and ReplicatedStorage.GameStuff:FindFirstChild("Remotes")
+        while arg1 and upv_40.DDoS do
+            if q then
+                for i, val in ipairs(q:GetChildren()) do
+                    if val:IsA("RemoteEvent") then
+                        val:FireServer()
+                    end
+                end
+            end
+            task.wait(1 / upv_52)
+        end
+    end)
+end })
+local rn = { 1, 100 }
+on:CreateSlider({ Name = "Packets Per Second", Range = rn, Increment = 1, Suffix = "p/s", CurrentValue = 15, Flag = "DDoSRate", Callback = function(arg1)
+    upv_52 = arg1
+end })
+local En = Window:CreateTab("Misc", "route")
+En:CreateToggle({ Name = "Instant Medkit & Soda (Fast Use)", CurrentValue = false, Flag = "InstantHeal", Callback = function(arg1)
+    local X, C
+    upv_37("InstantHeal")
+    if not arg1 then
+        return
+    end
+    local a = ReplicatedStorage:FindFirstChild("GameStuff") and ReplicatedStorage.GameStuff:FindFirstChild("ItemAnimations")
+    local upv_64 = {  }
+    if a then
+        X = { "MedkitHealSelf", "MedkitHealOther", "SodaDrink", "Pills" }
+        for i, val in ipairs(X) do
+            C = a:FindFirstChild(val)
+            if C and C:IsA("Animation") then
+                upv_64[C.AnimationId] = true
+            end
+        end
+    end
+    local function upv_65(arg1)
+        local animator = arg1:WaitForChild("Animator", 5)
+        if not animator then
+            return
+        end
+        upv_40.AnimTrack = animator.AnimationPlayed:Connect(function(arg1)
+            if arg1.Animation and upv_64[arg1.Animation.AnimationId] then
+                arg1:AdjustSpeed(20)
+            end
+        end)
+    end
+    if localPlayer.Character and localPlayer.Character:FindFirstChild("Humanoid") then
+        upv_65(localPlayer.Character.Humanoid)
+    end
+    upv_40.CharHeal = localPlayer.CharacterAdded:Connect(function(character)
+        local humanoid_2 = character:WaitForChild("Humanoid", 5)
+        if humanoid_2 then
+            upv_65(humanoid_2)
+        end
+    end)
+end })
+En:CreateToggle({ Name = "No Slowdown (Reload/Heal)", CurrentValue = false, Flag = "NoSlow", Callback = function(arg1)
+    upv_37("NoSlow")
+    if not arg1 then
+        return
+    end
+    upv_40.NoSlow = RunService.RenderStepped:Connect(function()
+        local character = localPlayer.Character
+        local f = character and character:FindFirstChild("Humanoid")
+        if f and f.WalkSpeed < 16 then
+            f.WalkSpeed = 16
+        end
+    end)
+end })
+En:CreateToggle({ Name = "Players ESP", CurrentValue = false, Flag = "PlayersESP", Callback = function(arg1)
+    local upv_66
+    upv_37("PlayersESP")
+    if arg1 then
+        upv_66 = function(arg1)
+            local upv_79 = arg1
+            if upv_79 == localPlayer then
+                return
+            end
+            local function upv_80(character)
+                local espHighlight, espLabel
+                if not character:FindFirstChild("ESP_Highlight") then
+                    espHighlight = Instance.new("Highlight")
+                    espHighlight.Name = "ESP_Highlight"
+                    espHighlight.FillColor = Color3.fromRGB(255, 0, 0)
+                    espHighlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+                    espHighlight.FillTransparency = 0.7
+                    espHighlight.OutlineTransparency = 0
+                    espHighlight.Adornee = character
+                    espHighlight.Parent = character
+                end
+                if not character:FindFirstChild("ESP_Billboard") then
+                    espHighlight = Instance.new("BillboardGui")
+                    espHighlight.Name = "ESP_Billboard"
+                    espHighlight.AlwaysOnTop = true
+                    espHighlight.Size = UDim2.new(0, 200, 0, 50)
+                    espHighlight.StudsOffset = Vector3.new(0, 3, 0)
+                    espHighlight.Parent = character:WaitForChild("HumanoidRootPart")
+                    espLabel = Instance.new("TextLabel")
+                    espLabel.Name = "ESP_Label"
+                    espLabel.Size = UDim2.new(1, 0, 1, 0)
+                    espLabel.BackgroundTransparency = 1
+                    espLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+                    espLabel.TextStrokeTransparency = 0
+                    espLabel.Font = Enum.Font.SourceSansBold
+                    espLabel.TextScaled = true
+                    espLabel.Text = upv_79.Name
+                    espLabel.Parent = espHighlight
+                end
+            end
+            if upv_79.Character then
+                upv_80(upv_79.Character)
+            end
+            upv_79.CharacterAdded:Connect(function(arg1)
+                task.wait(1)
+                upv_80(arg1)
+            end)
+        end
+        upv_40.PlayersESP_Update = RunService.RenderStepped:Connect(function()
+            local X, m
+            local w
+            for i, val in ipairs(Players:GetPlayers()) do
+                if val ~= localPlayer and (val.Character and val.Character:FindFirstChild("HumanoidRootPart")) then
+                    w = val.Character:FindFirstChild("HumanoidRootPart"):FindFirstChild("ESP_Billboard")
+                    X = w
+                    if w and X:FindFirstChild("ESP_Label") then
+                        m = (localPlayer.Character.HumanoidRootPart.Position - val.Character.HumanoidRootPart.Position).Magnitude
+                        w = X.ESP_Label
+                        w.Text = string.format("%s - %.0f studs", val.Name, m)
+                    end
+                end
+            end
+        end)
+        for i, val in ipairs(Players:GetPlayers()) do
+            if val ~= localPlayer then
+                upv_66(val)
+            end
+        end
+        upv_40.PlayersESP_Added = Players.PlayerAdded:Connect(function(arg1)
+            upv_66(arg1)
+        end)
+    else
+        for i, val in ipairs(Players:GetPlayers()) do
+            if val.Character then
+                if val.Character:FindFirstChild("ESP_Highlight") then
+                    val.Character.ESP_Highlight:Destroy()
+                end
+                if val.Character:FindFirstChild("HumanoidRootPart") and val.Character.HumanoidRootPart:FindFirstChild("ESP_Billboard") then
+                    val.Character.HumanoidRootPart.ESP_Billboard:Destroy()
+                end
+            end
+        end
+        upv_37("PlayersESP_Update")
+        upv_37("PlayersESP_Added")
+    end
+end })
+En:CreateToggle({ Name = "Artifact Espp", CurrentValue = false, Flag = "ArtifactToggle", Callback = function(arg1)
+    local l, s, E
+    local localPlayer_2 = Players.LocalPlayer
+    upv_37("ArtifactToggle")
+    if not arg1 then
+        return
+    end
+    do
+        (localPlayer_2.Character or localPlayer_2.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
+    end
+    local artifacts = workspace.Misc.Zones.LootingItems.Artifacts
+    local folder = Instance.new("Folder")
+    folder.Name = "ArtifactESPFolder_" .. tostring(tick())
+    folder.Parent = game.CoreGui
+    local upv_69 = {  }
+    local getchildren = artifacts.GetChildren
+    local function x(arg1)
+        local parent = Instance.new("BillboardGui")
+        local textLabel
+        parent.Name = "ArtifactBillboard_" .. tostring(math.random(100000, 999999))
+        parent.Adornee = arg1
+        parent.Size = UDim2.new(0, 120, 0, 50)
+        parent.StudsOffset = Vector3.new(0, 2.5, 0)
+        parent.AlwaysOnTop = true
+        textLabel = Instance.new("TextLabel")
+        textLabel.BackgroundTransparency = 0.5
+        textLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+        textLabel.Size = UDim2.new(1, 0, 1, 0)
+        textLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+        textLabel.TextStrokeTransparency = 0
+        textLabel.TextScaled = true
+        textLabel.Font = Enum.Font.GothamBold
+        textLabel.Text = "0.0 studs"
+        textLabel.Parent = parent
+        parent.Parent = folder
+        return textLabel
+    end
+    for idx, val in ipairs(getchildren(artifacts)) do
+        if val:IsA("Model") then
+            for i, val in ipairs(val:GetChildren()) do
+                if val:IsA("MeshPart") then
+                    l = Instance.new("Highlight")
+                    l.Adornee = val
+                    l.FillColor = Color3.fromRGB(255, 50, 50)
+                    l.OutlineColor = Color3.fromRGB(255, 200, 200)
+                    l.Parent = val
+                    s = x(val)
+                    E = { Part = val, Label = s }
+                    table.insert(upv_69, E)
+                end
+            end
+        end
+    end
+    upv_40.ArtifactToggle = RunService.Heartbeat:Connect(function()
+        if not localPlayer_2.Character or not localPlayer_2.Character:FindFirstChild("HumanoidRootPart") then
+            folder:Destroy()
+            upv_37("ArtifactToggle")
+            return
+        end
+        local humanoidrootpart = localPlayer_2.Character:WaitForChild("HumanoidRootPart")
+        for i, val in ipairs(upv_69) do
+            if val.Part and val.Part.Parent then
+                val.Label.Text = string.format("%.1f studs", (humanoidrootpart.Position - val.Part.Position).Magnitude)
+            end
+        end
+    end)
+end })
+En:CreateToggle({ Name = "Scrap Collector", CurrentValue = false, Flag = "ScrapCollectorToggle", Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/BongCloudMaster/CHAIN/main/scrapcollector.lua"))()
+end })
+En:CreateDivider()
+En:CreateButton({ Name = "Teleport to SafeHouse", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(164.3, -93.4, 229.1)
+end })
+En:CreateButton({ Name = "Teleport to WorkShop Outside", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(132.5, -107.2, -3)
+end })
+En:CreateButton({ Name = "Teleport to WorkShop Inside", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(168.2, -102.8, -31.5)
+end })
+En:CreateButton({ Name = "Teleport to Cabin inside", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-323.2, -87.5, 292)
+end })
+En:CreateButton({ Name = "Teleport to Shop", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-112.9, -86.5, 205)
+end })
+En:CreateButton({ Name = "Teleport to SafeZone", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(41.0608749, -99.1718979, 570.259521)
+end })
+En:CreateButton({ Name = "Teleport to PowerStation", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-209.8, -111.6, -118.7)
+end })
+En:CreateButton({ Name = "Teleport to WareHouse", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(316, -112.5, -257.3)
+end })
+En:CreateButton({ Name = "Teleport to Ritual", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-20.1, -108.6, -228.5)
+end })
+En:CreateButton({ Name = "Teleport to LeaderBoard", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(47.1, -97, 351.2)
+end })
+En:CreateButton({ Name = "Teleport to Radio Tower", Callback = function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-403.7, -111.5, 45.6)
+end })
+En:CreateDivider()
+En:CreateButton({ Name = "Unlock DoubleBarrel", Callback = function()
+    if blueprints and blueprints:GetAttribute("DoubleBarrel") ~= nil then
+        blueprints:SetAttribute("DoubleBarrel", true)
+        print("Unlocked: DoubleBarrel")
+    end
+end })
+En:CreateButton({ Name = "Unlock M1911", Callback = function()
+    if blueprints and blueprints:GetAttribute("M1911") ~= nil then
+        blueprints:SetAttribute("M1911", true)
+        print("Unlocked: M1911")
+    end
+end })
+En:CreateButton({ Name = "Unlock Machete", Callback = function()
+    if blueprints and blueprints:GetAttribute("Machete") ~= nil then
+        blueprints:SetAttribute("Machete", true)
+        print("Unlocked: Machete")
+    end
+end })
+En:CreateButton({ Name = "Unlock SpellBook", Callback = function()
+    if blueprints and blueprints:GetAttribute("SpellBook") ~= nil then
+        blueprints:SetAttribute("SpellBook", true)
+        print("Unlocked: SpellBook")
+    end
+end })
+En:CreateButton({ Name = "Unlock CombatKnife", Callback = function()
+    if blueprints and blueprints:GetAttribute("CombatKnife") ~= nil then
+        blueprints:SetAttribute("CombatKnife", true)
+        print("Unlocked: CombatKnife")
+    end
+end })
+En:CreateButton({ Name = "Unlock all blueprints", Callback = function()
+    local d = { "CombatKnife", "DoubleBarrel", "M1911", "Machete", "SpellBook" }
+    for i, val in ipairs(d) do
+        if blueprints:GetAttribute(val) ~= nil then
+            blueprints:SetAttribute(val, true)
+            print("Unlocked: " .. val)
+        else
+            print("Attribute '" .. val .. "' not found.")
+        end
+    end
+end })
+rn = Window:CreateTab("Render", "shield")
+rn:CreateButton({ Name = "Scrap Esp - not mine", Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/BongCloudMaster/CHAIN/main/scrap%20esp.lua"))()
+end })
+rn:CreateButton({ Name = "Chain Esp - not mine", Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/AntiBiotics777/Chain/refs/heads/main/Esp"))()
+end })
+loadstring(game:HttpGet("https://raw.githubusercontent.com/AntiBiotics777/Chain/refs/heads/main/Scrapped"))()
